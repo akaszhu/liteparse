@@ -113,6 +113,11 @@ jobs:
           name: wasm-pkg
           path: packages/wasm/pkg
 
+      # npm only picks up a LICENSE that sits in the package directory.
+      - name: Copy LICENSE into the package
+        working-directory: packages/wasm
+        run: cp ../../LICENSE .
+
       - name: Publish
         if: ${{ !inputs.dry-run }}
         working-directory: packages/wasm

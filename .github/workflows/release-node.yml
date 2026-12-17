@@ -374,6 +374,12 @@ jobs:
           pattern: lit-*
           path: cli-artifacts
 
+      # npm only picks up a LICENSE that sits in the package directory, and the
+      # repo keeps it at the root, so copy it into every package we publish.
+      - name: Copy LICENSE into the main package
+        working-directory: packages/node
+        run: cp ../../LICENSE .
+
       - name: Prepare platform packages
         working-directory: packages/node
         run: |
@@ -403,6 +409,7 @@ jobs:
             cp "$ARTIFACT_DIR"/*.dylib "$PKG_DIR/" 2>/dev/null || true
             cp "$ARTIFACT_DIR"/*.so "$PKG_DIR/" 2>/dev/null || true
             cp "$ARTIFACT_DIR"/*.dll "$PKG_DIR/" 2>/dev/null || true
+            cp ../../LICENSE "$PKG_DIR/"
 
             LIBC=""
             case "$ARCH" in
@@ -430,7 +437,7 @@ jobs:
             "cpu": ["${CPU}"],
             ${LIBC_LINE}
             "main": "liteparse.${ARCH}.node",
-            "files": ["*.node", "*.dylib", "*.so", "*.dll"],
+            "files": ["*.node", "*.dylib", "*.so", "*.dll", "LICENSE"],
             "license": "Apache-2.0",
             "repository": {
               "type": "git",
